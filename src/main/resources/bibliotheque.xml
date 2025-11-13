@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bibliotheque xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:noNamespaceSchemaLocation="bibliotheque.xsd">
+    
+    <livres>
+        <livre id="1">
+            <titre>Le Petit Prince</titre>
+            <auteur>Antoine de Saint-Exupéry</auteur>
+            <annee>1943</annee>
+            <genre>Littérature jeunesse</genre>
+            <isbn>978-2-07-040000-0</isbn>
+            <pages>96</pages>
+            <disponible>true</disponible>
+            <enPromotion>false</enPromotion>
+        </livre>
+        
+        <livre id="2">
+            <titre>1984</titre>
+            <auteur>George Orwell</auteur>
+            <annee>1949</annee>
+            <genre>Science-Fiction</genre>
+            <isbn>978-2-07-040001-7</isbn>
+            <pages>328</pages><isbn>978-2-07-040002-4</isbn>
+            <disponible>false</disponible>
+            <enPromotion>true</enPromotion>
+        </livre>
+        
+        <livre id="3">
+            <titre>L'Étranger</titre>
+            <auteur>Albert Camus</auteur>
+            <annee>1942</annee>
+            <genre>Roman philosophique</genre>
+            
+            <pages>185</pages>
+            <disponible>true</disponible>
+            <enPromotion>true</enPromotion>
+        </livre>
+        
+        <livre id="4">
+            <titre>Harry Potter à l'école des sorciers</titre>
+            <auteur>J.K. Rowling</auteur>
+            <annee>1997</annee>
+            <genre>Fantasy</genre>
+            <isbn>978-2-07-040003-1</isbn>
+            <pages>320</pages>
+            <disponible>true</disponible>
+            <enPromotion>false</enPromotion>
+        </livre>
+    </livres>
+    
+    <membres>
+        <membre id="101">
+            <nom>Dupont</nom>
+            <prenom>Marie</prenom>
+            <email>marie.dupont@email.com</email>
+            <telephone>0123456789</telephone>
+            <dateInscription>2024-01-15</dateInscription>
+            <actif>true</actif>
+        </membre>
+        <membre id="102">
+            <nom>Martin</nom>
+            <prenom>Pierre</prenom>
+            <email>pierre.martin@email.com</email>
+            <telephone>0123456790</telephone>
+            <dateInscription>2024-02-20</dateInscription>
+            <actif>true</actif>
+        </membre>
+        <membre id="103">
+            <nom>Bernard</nom>
+            <prenom>Sophie</prenom>
+            <email>sophie.bernard@email.com</email>
+            <telephone>0123456791</telephone>
+            <dateInscription>2023-11-10</dateInscription>
+            <actif>false</actif>
+        </membre>
+    </membres>
+    
+    <emprunts>
+        <emprunt id="1001">
+            <livreId>2</livreId>
+            <membreId>101</membreId>
+            <dateEmprunt>2025-01-10</dateEmprunt>
+            <dateRetourPrevue>2025-02-10</dateRetourPrevue>
+            <dateRetourReelle>2025-02-05</dateRetourReelle>
+            <statut>Rendu</statut>
+        </emprunt>
+        <emprunt id="1002">
+            <livreId>1</livreId>
+            <membreId>102</membreId>
+            <dateEmprunt>2025-02-01</dateEmprunt>
+            <dateRetourPrevue>2025-03-01</dateRetourPrevue>
+            <statut>En cours</statut>
+        </emprunt>
+    </emprunts>
+</bibliotheque>

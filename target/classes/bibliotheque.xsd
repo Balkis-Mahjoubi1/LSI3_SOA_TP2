@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:element name="bibliotheque">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="livres" type="LivresType"/>
+                <xs:element name="membres" type="MembresType"/>
+                <xs:element name="emprunts" type="EmpruntsType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="LivresType">
+        <xs:sequence>
+            <xs:element name="livre" type="LivreType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="LivreType">
+        <xs:sequence>
+            <xs:element name="titre" type="xs:string"/>
+            <xs:element name="auteur" type="xs:string"/>
+            <xs:element name="annee" type="xs:integer"/>
+            <xs:element name="genre" type="xs:string"/>
+            <xs:element name="isbn" type="xs:string"/>
+            <xs:element name="pages" type="xs:integer"/>
+            <xs:element name="disponible" type="xs:boolean"/>
+            <xs:element name="enPromotion" type="xs:boolean"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:integer" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="MembresType">
+        <xs:sequence>
+            <xs:element name="membre" type="MembreType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="MembreType">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="prenom" type="xs:string"/>
+            <xs:element name="email" type="xs:string"/>
+            <xs:element name="telephone" type="xs:string"/>
+            <xs:element name="dateInscription" type="xs:date"/>
+            <xs:element name="actif" type="xs:boolean"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:integer" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="EmpruntsType">
+        <xs:sequence>
+            <xs:element name="emprunt" type="EmpruntType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="EmpruntType">
+        <xs:sequence>
+            <xs:element name="livreId" type="xs:integer"/>
+            <xs:element name="membreId" type="xs:integer"/>
+            <xs:element name="dateEmprunt" type="xs:date"/>
+            <xs:element name="dateRetourPrevue" type="xs:date"/>
+            <xs:element name="dateRetourReelle" type="xs:date" minOccurs="0"/>
+            <xs:element name="statut" type="StatutType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:integer" use="required"/>
+    </xs:complexType>
+
+    <xs:simpleType name="StatutType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="En cours"/>
+            <xs:enumeration value="Rendu"/>
+            <xs:enumeration value="En retard"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema>
